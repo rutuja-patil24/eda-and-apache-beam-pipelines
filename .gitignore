@@ -1,0 +1,4 @@
+.ipynb_checkpoints/
+kaggle.json
+*.zip
+.DS_Store
