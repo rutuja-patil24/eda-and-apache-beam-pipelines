@@ -69,6 +69,3 @@ The windowing, trigger and streaming examples use small sample events created in
 
 Open a notebook in Google Colab and run all cells. The Apache Beam notebook downloads the Kaggle dataset, which requires your own Kaggle API token (`kaggle.json`). Don't print the token in notebook output.
 
-<div align="center">
-<sub>Built as part of CMPE 255 (Data Mining) · MS Software Engineering · San José State University</sub>
-</div>
