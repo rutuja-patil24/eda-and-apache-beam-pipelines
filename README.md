@@ -21,6 +21,8 @@
 |:-:|---|---|---|---|
 | 📈 | [**Manual EDA**](manual-eda) | Amazon Sales | Hand-built exploratory analysis with 10 charts | [Colab](https://colab.research.google.com/drive/1cmbt4FW07RjbAh4to3blZMLGspXB2YBh?usp=sharing) · [🎥 Video](https://youtu.be/XvtW7Znyjbk) |
 | ⚡ | [**Automated EDA**](auto-eda) | Heart Disease (UCI) | A full profiling report generated with ydata-profiling | [Colab](https://colab.research.google.com/drive/1Ffe_I11aerH5tviP8YRc0ZNP9TcRYUW8?usp=sharing) · [🎥 Video](https://www.youtube.com/watch?v=9p9gF4WhILI) |
+| 🏠 | [**Airbnb EDA**](airbnb-eda) | NYC Airbnb 2019 | Data cleaning, 14 charts including a listings map, clustering, price models | [Colab](https://colab.research.google.com/drive/1RUEmoX0WGDE4PBveGOI2zy_bNtlCNIBM?usp=sharing) |
+| 🌫️ | [**Air quality time series**](air-quality-timeseries) | UCI Air Quality | Trends, seasonal decomposition, anomalies, clustering of time periods (23 charts) | [Colab](https://colab.research.google.com/drive/1fSg6YMMNBTwQhpr-Z12V2zOAo1NBQcEQ?usp=sharing) |
 | 🌊 | [**Apache Beam**](apache-beam) | Google Analytics Customer Revenue (Kaggle) | Batch and streaming-style pipeline concepts | [Colab](https://colab.research.google.com/drive/1oWPabnU8K1mi5Gi4A-0NW9PHgpRKDZab?usp=sharing) · [🎥 Video](https://youtu.be/M32pEOB0YfE) |
 
 ---
@@ -43,6 +45,43 @@ Folder: [`auto-eda`](auto-eda)
 Generates a complete exploratory report in a few lines with **ydata-profiling**: variable summaries, missing values, distributions, correlations and interactions.
 
 📄 The generated report is saved as [`heart_disease_uci_report.html`](auto-eda/heart_disease_uci_report.html) (about 5 MB). Download it and open it in a browser to explore it.
+
+## 🏠 Airbnb EDA: New York listings
+
+Folder: [`airbnb-eda`](airbnb-eda) · [Open in Colab](https://colab.research.google.com/drive/1RUEmoX0WGDE4PBveGOI2zy_bNtlCNIBM?usp=sharing)
+
+Cleans and explores the 2019 New York City Airbnb listings dataset:
+
+- **Data preparation:** missing values, outlier detection and feature preparation
+- **Visual exploration:** price distribution, price vs. reviews per month, listings per neighbourhood group, room-type popularity, a correlation matrix, and a **map of listings by location**
+- **Segmentation:** K-Means clustering of listings, with the elbow method to choose the number of clusters
+- **Price prediction:** linear regression, random forest and gradient boosting
+
+| Metric (price prediction) | Result |
+|---|---|
+| MAE | $52.80 |
+| RMSE | $63.16 |
+| RMSE as % of price standard deviation | 81% |
+
+> **Takeaway:** the price models only modestly beat predicting the average price. Listing price depends on factors not in this dataset (photos, amenities, exact location quality), so the EDA is the main value of this notebook.
+
+## 🌫️ Air quality time series
+
+Folder: [`air-quality-timeseries`](air-quality-timeseries) · [Open in Colab](https://colab.research.google.com/drive/1fSg6YMMNBTwQhpr-Z12V2zOAo1NBQcEQ?usp=sharing)
+
+Explores hourly air-pollution sensor readings from an Italian city (UCI Air Quality dataset):
+
+- **Time-series analysis:** trends of key pollutants and **seasonal decomposition** into trend, seasonality and residual
+- **Anomaly detection:** unusual readings highlighted on the time series
+- **Clustering:** K-Means groups time periods by pollution profile (visualized with PCA), with breakdowns by hour of day, day of week and environmental factors
+- **Classification:** AutoViML trained to predict each period's cluster
+
+| Classification result | Value |
+|---|---|
+| Accuracy during AutoViML training | 88.1% |
+| Accuracy on the held-out test set | 43% |
+
+> **Takeaway:** the gap between 88% and 43%, and the fact that one cluster is never predicted on the test set, point to a mismatch between how the training and test data were prepared. The cluster labels also come from the same features the classifier uses, so this step mainly checks how separable the clusters are; the clustering and time-series analysis are the main results.
 
 ## 🌊 Apache Beam pipelines
 
